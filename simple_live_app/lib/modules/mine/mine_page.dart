@@ -53,6 +53,14 @@ class MinePage extends StatelessWidget {
                 ));
               },
             ),
+            if (!kIsWeb && defaultTargetPlatform == TargetPlatform.android)
+              ListTile(
+                leading: const Icon(Icons.system_update),
+                title: const Text("检查更新"),
+                subtitle: const Text("自动测速或手动选择下载源"),
+                onTap: () => const MethodChannel('com.xycz.simple_live/update')
+                    .invokeMethod<void>('check'),
+              ),
             Divider(
               indent: 12,
               endIndent: 12,

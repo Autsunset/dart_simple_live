@@ -1,4 +1,6 @@
+import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_smart_dialog/flutter_smart_dialog.dart';
 import 'package:get/get.dart';
@@ -484,9 +486,14 @@ class SettingsPage extends GetView<SettingsController> {
       children: [
         HighlightListTile(
           focusNode: controller.versionFocusNode,
-          title: "版本",
+          title: defaultTargetPlatform == TargetPlatform.android ? "检查更新" : "版本",
           subtitle: "v${Utils.packageInfo.version}",
-          onTap: ()=>{},
+          onTap: () {
+            if (defaultTargetPlatform == TargetPlatform.android) {
+              const MethodChannel('com.xycz.simple_live/update')
+                  .invokeMethod<void>('check');
+            }
+          },
         ),
       ],
     );

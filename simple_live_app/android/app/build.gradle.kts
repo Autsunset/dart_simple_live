@@ -17,6 +17,7 @@ if (keystorePropertiesFile.exists()) {
 }
 
 android {
+    sourceSets.getByName("main").java.srcDir("../../../android_update")
     namespace = "com.xycz.simple_live"
     compileSdk = flutter.compileSdkVersion
     ndkVersion = flutter.ndkVersion

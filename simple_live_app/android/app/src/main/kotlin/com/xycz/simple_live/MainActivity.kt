@@ -9,6 +9,7 @@ import io.flutter.plugin.common.MethodChannel
 class MainActivity: FlutterActivity() {
     override fun configureFlutterEngine(flutterEngine: FlutterEngine) {
         super.configureFlutterEngine(flutterEngine)
+        com.xycz.update.registerAppUpdate(this, flutterEngine)
         MethodChannel(flutterEngine.dartExecutor.binaryMessenger,
             "com.xycz.simple_live/diagnostics").setMethodCallHandler { call, result ->
             if (call.method != "previousExits") {

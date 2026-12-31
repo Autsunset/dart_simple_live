@@ -1,5 +1,5 @@
 > 此 fork 提供 Android 安装包：[下载新版](https://github.com/Autsunset/dart_simple_live/releases)。
-> 当前版本：1.12.6，更新与验证说明见 [发布记录](docs/release-1.12.6.md)。
+> 当前版本：手机版 1.12.7、电视版 1.6.6。两端均支持在应用内检查更新、自动测速和手动选源。
 
 
 <p align="center">
